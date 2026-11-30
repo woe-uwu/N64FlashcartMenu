@@ -649,6 +649,8 @@ static void process (menu_t *menu) {
                 menu->next_mode = MENU_MODE_FILE_INFO; // FIXME: Implement MENU_MODE_LOAD_ROM_PATCH.
                 break;
             case ENTRY_TYPE_TEXT:
+                menu->text_viewer.return_mode = MENU_MODE_BROWSER;
+                menu->text_viewer.content = NULL;
                 menu->next_mode = MENU_MODE_TEXT_VIEWER;
                 break;
             case ENTRY_TYPE_ROM_META:
@@ -728,12 +730,20 @@ static void draw (menu_t *menu, surface_t *d) {
         menu->browser.entries == 0 ? STL_GRAY : STL_DEFAULT
     );
 
-        if (menu->current_time >= 0) {
+    if (menu->current_time >= 0) {
         ui_components_actions_bar_text_draw(
             STL_DEFAULT,
             ALIGN_CENTER, VALIGN_TOP,
+            "C-▼/▲ Fast Scroll | ◀ Tabs ▶ \n"
             "%s",
             ctime(&menu->current_time)
+        );
+    } else {
+        ui_components_actions_bar_text_draw(
+            STL_DEFAULT,
+            ALIGN_CENTER, VALIGN_TOP,
+            "C-▼/▲ Fast Scroll | ◀ Tabs ▶ \n"
+            "\n"
         );
     }
 
