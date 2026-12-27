@@ -27,7 +27,7 @@ Files are made available:
 - None.
 
 ### Notes
-- dragonminded/libdragon was archived. As a stepping stone, the links were changed to n64brew/libdragon.
+- None.
 
 ### Current known Issues
 - SC64: Fast Rebooting a 64DD disk once will result in a blank screen. Twice will return to menu.
@@ -58,7 +58,42 @@ Files are made available:
 - None.
 
 ### Notes
-- dragonminded/libdragon was archived. As a stepping stone, the links were changed to n64brew/libdragon.
+- None.
+
+### Current known Issues
+- SC64: Fast Rebooting a 64DD disk once will result in a blank screen. Twice will return to menu.
+- PixelFX HDMI mods may need to be updated to latest FW to support display.
+
+### Deprecation notices
+- None.
+
+
+## Release Notes 2026-12-24 - Tagged 0.4.0
+
+- **New Features**
+	- USB commands to manage the files on the SD card while the menu is in operation (see the developer guide).
+	- Add ROM Patch support (xDelta, BPS, IPS and others).
+	- Add startup warning when SD card storage is very low (less than 100 MiB).
+	- Controller Pak Shadow support.
+
+- **Bug Fixes**
+	- Avoid Flashcart Info crash without a flashcart.
+
+- **Documentation**
+	- The website now contains documention for each version of the menu, rather than just the latest.
+
+- **Refactor**
+	- Simplify Datel cheats UX and allow opening cheat files from the browser.
+	- Improve speed of loading regional ROM's that contain full descriptions.
+
+- **Other**
+	- Experimental support for the Everdrive64 Pro.
+
+### Breaking changes
+- None.
+
+### Notes
+- dragonminded/libdragon was archived. The links and includes were changed to n64brew/realitydevkit rdk.h.
 
 ### Current known Issues
 - SC64: Fast Rebooting a 64DD disk once will result in a blank screen. Twice will return to menu.

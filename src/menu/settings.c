@@ -1,4 +1,4 @@
-#include <libdragon.h>
+#include <rdk.h>
 #include "ini_parser.h"
 
 #include "settings.h"
@@ -41,6 +41,7 @@ static settings_t init = {
     .rumble_enabled = false,
     .theme = 1,  // 0 = Default, 1 = Pastel, 2 = Dark Neon
     .show_full_rom_descriptions = false,
+    .shadow_cpak_enabled = false,
 };
 
 
@@ -99,6 +100,7 @@ void settings_load (settings_t *settings) {
 
     apply_theme(settings->theme);  // Apply the theme colors
     settings->show_full_rom_descriptions = ini_get_bool(ini, "menu", "show_full_rom_descriptions", init.show_full_rom_descriptions);
+    settings->shadow_cpak_enabled = ini_get_bool(ini, "menu", "shadow_cpak_enabled", init.shadow_cpak_enabled);
 
     ini_free(ini);
 }
@@ -137,6 +139,7 @@ void settings_save (settings_t *settings) {
     // ini_set_bool(ini, "menu", "show_browser_rom_tags", settings->show_browser_rom_tags);
     ini_set_bool(ini, "menu", "wrap_file_list_scrolling", settings->wrap_file_list_scrolling);
     ini_set_bool(ini, "menu", "show_full_rom_descriptions", settings->show_full_rom_descriptions);
+    ini_set_bool(ini, "menu", "shadow_cpak_enabled", settings->shadow_cpak_enabled);
     // ini_set_bool(ini, "menu_beta_flag", "rumble_enabled", settings->rumble_enabled);
 
     if (!ini_save(ini, settings_path)) {
