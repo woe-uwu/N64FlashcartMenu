@@ -6,7 +6,7 @@
  * This header defines all layout, sizing, and color constants used by UI components.
  */
 
- #include <libdragon.h>  // For color_t
+#include <rdk.h>
 
 #ifndef COMPONENTS_CONSTANTS_H__
 #define COMPONENTS_CONSTANTS_H__
